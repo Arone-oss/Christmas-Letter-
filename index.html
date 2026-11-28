@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Christmas Letter</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 12px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background: linear-gradient(#ffe4f0, #eaf7ff);
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e75480;
+        }
+
+        p {
+            color: darkgreen;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        /* Pink envelope */
+        .envelope {
+            position: relative;
+            width: 260px;
+            height: 165px;
+            margin: 70px auto 35px;
+            background: #f58bb7;
+            border-radius: 5px;
+            box-shadow: 0 8px 18px #d49ab5;
+            cursor: pointer;
+            border: none;
+            display: block;
+            color: #8b2854;
+            font-size: 17px;
+            font-weight: bold;
+        }
+        
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #f9b6d0;
+            clip-path: polygon(0 0, 50% 58%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 2;
+        }
+        
+        .envelope.open::before {
+            transform: rotateX(180deg);
+        }
+        
+        .envelope span {
+            position: relative;
+            z-index: 3;
+        }
+        
+        .hint {
+            color: #a34470;
+            font-size: 15px;
+        }
+        
+        /* Letter appears after tapping envelope*/
+        
+
+        .letter {
+            display: none;
+            max-width: 500px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 25px auto;
+            padding: 25px;
+            background: #fffdf8;
+            border: 3px solid #f58bb7;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px #d8b5c6;
+            text-align: left;
+        }
+        
+        .letter.show {
+            display: block;
+            animation: slideIn 0.8s ease;
+        }
+
+        .tree {
+            text-align: center;
+            font-size: 45px;
+        }
+        
+        .letter h1 {
+            text-align: center;
+        }
+        
+        #surpriseButton {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 18px;
+            background: #f58bb7;
+            color: white;
+            border: none;
+            border-radius: 25;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        #surpriseArea {
+            display: none;
+        }
+        
+        #surpriseArea.show {
+            display: block;
+            animation: slideIn 0.8s ease;
+        }
+        
+        #surprisePhoto {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .img{
+            width: 160px;
+            max-width: 75%;
+            box-sizing: content-box;
+            padding: 7px;
+            background: white;
+            border: 1px solid #ddd;
+            box-shadow: 2px 5px 12px #ccc;
+        }
+        
+        .photo1 {
+            transform: rotate(-5deg);
+        }
+        
+        .photo2 {
+            transform: rotate(5deg);
+        }
+        
+        #surpriseMessage {
+            text-align: center;
+            color: #e75480;
+            font-weight: bold;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+    </style>
+
+</head>
+
+<body>
+    
+    <h1>A Christmas Letter 🎄</h1>
+    
+    <p class="hint" id="hint">💌  Tap the pink envelope to open your letter</p>
+    
+    <button class="envelope" id="envelope" onclick="openEnvelope()"aria-label="Open the Christmas letter">
+        <span>💌<br> tap to open!</span>
+    </button>
+    
+    <div class="letter" id="letter">
+        <div class="tree">🎄</div>
+        
+        <h1>Merry Christmas!</h1>
+        
+        <p>Dear Minion, Merry Christmas!</p>
+        
+        <p>I hope you’re doing well and enjoying the holidays. Thank you for being part of my year, even though you sometimes test my patience.😂</p>
+
+        <p>I wish you happiness, good health, and lots of food this Christmas. May your gifts be many and your problems be few because we already have enough problems.😆</p>
+
+        <p>Merry Christmas and Happy New Year! ❤️</p> 
+        
+        <button id="surpriseButton" onclick="showSurprise()">🎁 Click </button>
+        </div>
+        
+        <div id="surpriseArea">
+            
+        <div id="surprisePhoto">
+             <img class="img photo1" src="5191.webp" alt="Christmas picture">
+        <img class="img photo2" src="5190.webp" alt="Christmas picture">
+        </div>
+        
+        <p id="surpriseMessage">SURPRISE!</p>
+        </div>
+
+    </div>
+    <script src="click.js"></script>
+    
+</body>
+</html>
